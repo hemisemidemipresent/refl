@@ -4,7 +4,7 @@ Paper: arXiv:1907.07611. Design: `DESIGN.md`. Paper deviations: `ERRATA.md`.
 
 ## Reading the paper
 
-**Do not open `Arai.pdf`.** Use the transcription in `paper/` (one file per section; every
+**Do not open `paper/Arai.pdf`.** Use the transcription in `paper/` (one file per section; every
 numbered item is a heading):
 
 ```

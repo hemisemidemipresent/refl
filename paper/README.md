@@ -8,8 +8,8 @@ e.g. `grep -n "Definition 3.1" paper/*.md`).
 
 > **Transcribed by an AI agent from PDF text extraction.** Sub/superscripts were
 > reconstructed by hand. Places where the extraction was ambiguous are marked **[?]**.
-> If something matters for a Lean statement, check it against the PDF (`Arai.pdf`,
-> not tracked). Corrections to the *paper itself* go in `ERRATA.md`, not here;
+> If something matters for a Lean statement, check it against the PDF
+> (`paper/Arai.pdf`). Corrections to the *paper itself* go in `ERRATA.md`, not here;
 > corrections to the *transcription* go here.
 
 | File | Contents |
