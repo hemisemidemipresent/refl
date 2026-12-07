@@ -53,8 +53,9 @@ def toList : Term → List Term
 /-- `ψ^ν⃗_π(a)` from a list `ν⃗`. -/
 abbrev psiL (ν : List Term) (π a : Term) : Term := psi (ofList ν) π a
 
-/-- `1 = ω^0` -/
-def one : Term := omega zero
+/-- `1 = φ00`. Not `omega zero`: by Def 3.1.2d, `ω^β ∈ OT` only for `β > 𝕂`;
+smaller powers are Veblen terms (`ω^β = φ0β`). -/
+def one : Term := phi zero zero
 
 /-- `Ω = Ω₁ = ω₁^CK` -/
 def Om : Term := Omega one

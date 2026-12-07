@@ -10,3 +10,4 @@ Record every deviation from the paper here, with the Lean declaration that resol
 | 4 | Lemma 5.1 Case 2 | stray `c₁` in `H(ν⃗, κ, c₁, Θ∪{κ})` | presumably `c` |
 | 5 | Remark after Def 4.6 | `H(ν⃗, π, γ, γ₀, Θ)` has an extra argument | presumably `H(ν⃗, π, γ, Θ)` |
 | 6 | §4.2 | `H_γ[Θ]` used both as an operator and as the set `H_γ(Θ)` | `Arai.H N γ Θ` is the set `H_γ(Θ)` |
+| 7 | Def 3.1.2c/d | Not an error, but easy to miss: `ω^β ∈ OT` only for `β > 𝕂`; below 𝕂 powers are `φ0β` | `Term.one := phi zero zero`; test `#guard !isOT N (.omega .zero)` |

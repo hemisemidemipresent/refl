@@ -14,3 +14,8 @@ rev = "v4.36.0"
 
 [[lean_lib]]
 name = "Refl"
+
+# Test cases for the ordinal notation; not a default target.
+# Built by scripts/check.sh once `Term.lt` is implemented.
+[[lean_lib]]
+name = "ReflTest"

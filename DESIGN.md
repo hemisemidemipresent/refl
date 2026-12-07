@@ -58,6 +58,10 @@ maps it to `clo φ _ Ω`.
 ## Layout
 
 ```
+paper/                       transcription of the paper, one file per section
+scripts/check.sh             build + forbidden constructs + frozen statements + axioms + tests
+scripts/Signatures.lean      frozen statements (baseline: scripts/signatures.expected)
+ReflTest/                    #guard cases and Plausible properties for Term.lt
 Refl/Syntax/Formula.lean     formulas, neg, rename, Σₙ/Πₙ
 Refl/KP/{Axioms,Calculus}    KPΠ_N and its finitary calculus
 Refl/OT/Term                 raw terms

@@ -1,0 +1,259 @@
+inductive Arai.Formula : ℕ → Type
+number of parameters: 0
+constructors:
+Arai.Formula.mem : {n : ℕ} → Fin n → Fin n → Arai.Formula n
+Arai.Formula.nmem : {n : ℕ} → Fin n → Fin n → Arai.Formula n
+Arai.Formula.and : {n : ℕ} → Arai.Formula n → Arai.Formula n → Arai.Formula n
+Arai.Formula.or : {n : ℕ} → Arai.Formula n → Arai.Formula n → Arai.Formula n
+Arai.Formula.ball : {n : ℕ} → Fin n → Arai.Formula (n + 1) → Arai.Formula n
+Arai.Formula.bex : {n : ℕ} → Fin n → Arai.Formula (n + 1) → Arai.Formula n
+Arai.Formula.all : {n : ℕ} → Arai.Formula (n + 1) → Arai.Formula n
+Arai.Formula.ex : {n : ℕ} → Arai.Formula (n + 1) → Arai.Formula n
+inductive Arai.IsSigma : ℕ → {n : ℕ} → Arai.Formula n → Prop
+number of parameters: 0
+constructors:
+Arai.IsSigma.delta0 : ∀ {m n : ℕ} {φ : Arai.Formula n}, φ.IsDelta0 → Arai.IsSigma m φ
+Arai.IsSigma.pi : ∀ {m n : ℕ} {φ : Arai.Formula n}, Arai.IsPi m φ → Arai.IsSigma (m + 1) φ
+Arai.IsSigma.ex : ∀ {m n : ℕ} {φ : Arai.Formula (n + 1)}, Arai.IsSigma (m + 1) φ → Arai.IsSigma (m + 1) φ.ex
+inductive Arai.IsPi : ℕ → {n : ℕ} → Arai.Formula n → Prop
+number of parameters: 0
+constructors:
+Arai.IsPi.delta0 : ∀ {m n : ℕ} {φ : Arai.Formula n}, φ.IsDelta0 → Arai.IsPi m φ
+Arai.IsPi.sigma : ∀ {m n : ℕ} {φ : Arai.Formula n}, Arai.IsSigma m φ → Arai.IsPi (m + 1) φ
+Arai.IsPi.all : ∀ {m n : ℕ} {φ : Arai.Formula (n + 1)}, Arai.IsPi (m + 1) φ → Arai.IsPi (m + 1) φ.all
+inductive Arai.KPAxiom : ℕ → Arai.Formula 0 → Prop
+number of parameters: 1
+constructors:
+Arai.KPAxiom.ext : ∀ {N : ℕ}, Arai.KPAxiom N Arai.Ax.extensionality
+Arai.KPAxiom.pair : ∀ {N : ℕ}, Arai.KPAxiom N Arai.Ax.pair
+Arai.KPAxiom.union : ∀ {N : ℕ}, Arai.KPAxiom N Arai.Ax.union
+Arai.KPAxiom.infinity : ∀ {N : ℕ}, Arai.KPAxiom N Arai.Ax.infinity
+Arai.KPAxiom.sep : ∀ {N n : ℕ} (φ : Arai.Formula (n + 1)), φ.IsDelta0 → Arai.KPAxiom N (Arai.Ax.separation φ)
+Arai.KPAxiom.coll : ∀ {N n : ℕ} (φ : Arai.Formula (n + 2)), φ.IsDelta0 → Arai.KPAxiom N (Arai.Ax.collection φ)
+Arai.KPAxiom.found : ∀ {N n : ℕ} (φ : Arai.Formula (n + 1)), Arai.KPAxiom N (Arai.Ax.foundation φ)
+Arai.KPAxiom.refl : ∀ {N n : ℕ} (φ : Arai.Formula n), Arai.IsPi N φ → Arai.KPAxiom N (Arai.Ax.reflection φ)
+inductive Arai.KPDeriv : ℕ → {n : ℕ} → Finset (Arai.Formula n) → Prop
+number of parameters: 1
+constructors:
+Arai.KPDeriv.ax : ∀ {N n : ℕ} {Γ : Finset (Arai.Formula n)} {i j : Fin n},
+  Arai.Formula.mem i j ∈ Γ → Arai.Formula.nmem i j ∈ Γ → Arai.KPDeriv N Γ
+Arai.KPDeriv.nonlog : ∀ {N n : ℕ} {Γ : Finset (Arai.Formula n)} (φ : Arai.Formula 0),
+  Arai.KPAxiom N φ → Arai.Formula.rename Fin.elim0 φ ∈ Γ → Arai.KPDeriv N Γ
+Arai.KPDeriv.and : ∀ {N n : ℕ} {Γ : Finset (Arai.Formula n)} {φ ψ : Arai.Formula n},
+  φ.and ψ ∈ Γ → Arai.KPDeriv N (insert φ Γ) → Arai.KPDeriv N (insert ψ Γ) → Arai.KPDeriv N Γ
+Arai.KPDeriv.orL : ∀ {N n : ℕ} {Γ : Finset (Arai.Formula n)} {φ ψ : Arai.Formula n},
+  φ.or ψ ∈ Γ → Arai.KPDeriv N (insert φ Γ) → Arai.KPDeriv N Γ
+Arai.KPDeriv.orR : ∀ {N n : ℕ} {Γ : Finset (Arai.Formula n)} {φ ψ : Arai.Formula n},
+  φ.or ψ ∈ Γ → Arai.KPDeriv N (insert ψ Γ) → Arai.KPDeriv N Γ
+Arai.KPDeriv.ball : ∀ {N n : ℕ} {Γ : Finset (Arai.Formula n)} {i : Fin n} {φ : Arai.Formula (n + 1)},
+  Arai.Formula.ball i φ ∈ Γ →
+    Arai.KPDeriv N (insert φ (insert (Arai.Formula.nmem (Fin.last n) i.castSucc) (Finset.image Arai.Formula.shift Γ))) →
+      Arai.KPDeriv N Γ
+Arai.KPDeriv.bex : ∀ {N n : ℕ} {Γ : Finset (Arai.Formula n)} {i j : Fin n} {φ : Arai.Formula (n + 1)},
+  Arai.Formula.bex i φ ∈ Γ →
+    Arai.KPDeriv N (insert (Arai.Formula.mem j i) Γ) → Arai.KPDeriv N (insert (φ.inst j) Γ) → Arai.KPDeriv N Γ
+Arai.KPDeriv.all : ∀ {N n : ℕ} {Γ : Finset (Arai.Formula n)} {φ : Arai.Formula (n + 1)},
+  φ.all ∈ Γ → Arai.KPDeriv N (insert φ (Finset.image Arai.Formula.shift Γ)) → Arai.KPDeriv N Γ
+Arai.KPDeriv.ex : ∀ {N n : ℕ} {Γ : Finset (Arai.Formula n)} {j : Fin n} {φ : Arai.Formula (n + 1)},
+  φ.ex ∈ Γ → Arai.KPDeriv N (insert (φ.inst j) Γ) → Arai.KPDeriv N Γ
+Arai.KPDeriv.cut : ∀ {N n : ℕ} {Γ : Finset (Arai.Formula n)} (φ : Arai.Formula n),
+  Arai.KPDeriv N (insert φ Γ) → Arai.KPDeriv N (insert φ.neg Γ) → Arai.KPDeriv N Γ
+inductive Arai.Term : Type
+number of parameters: 0
+constructors:
+Arai.Term.zero : Arai.Term
+Arai.Term.K : Arai.Term
+Arai.Term.add : Arai.Term → Arai.Term → Arai.Term
+Arai.Term.omega : Arai.Term → Arai.Term
+Arai.Term.phi : Arai.Term → Arai.Term → Arai.Term
+Arai.Term.Omega : Arai.Term → Arai.Term
+Arai.Term.psi : Arai.Term → Arai.Term → Arai.Term → Arai.Term
+Arai.Term.lam : Arai.Term → Arai.Term → Arai.Term → Arai.Term
+Arai.Term.nil : Arai.Term
+Arai.Term.cons : Arai.Term → Arai.Term → Arai.Term
+inductive Arai.Hull : ℕ → Arai.Term → Set Arai.Term → Arai.Term → Prop
+number of parameters: 3
+constructors:
+Arai.Hull.base : ∀ {N : ℕ} {γ : Arai.Term} {X : Set Arai.Term} {x : Arai.Term}, x ∈ X → Arai.Hull N γ X x
+Arai.Hull.zero : ∀ {N : ℕ} {γ : Arai.Term} {X : Set Arai.Term}, Arai.Hull N γ X Arai.Term.zero
+Arai.Hull.K : ∀ {N : ℕ} {γ : Arai.Term} {X : Set Arai.Term}, Arai.Hull N γ X Arai.Term.K
+Arai.Hull.add : ∀ {N : ℕ} {γ : Arai.Term} {X : Set Arai.Term} {x y : Arai.Term},
+  Arai.Hull N γ X x → Arai.Hull N γ X y → Arai.Term.isOT N (x.add y) = true → Arai.Hull N γ X (x.add y)
+Arai.Hull.omega : ∀ {N : ℕ} {γ : Arai.Term} {X : Set Arai.Term} {x : Arai.Term},
+  Arai.Hull N γ X x → Arai.Term.isOT N x.omega = true → Arai.Hull N γ X x.omega
+Arai.Hull.phi : ∀ {N : ℕ} {γ : Arai.Term} {X : Set Arai.Term} {x y : Arai.Term},
+  Arai.Hull N γ X x → Arai.Hull N γ X y → Arai.Term.isOT N (x.phi y) = true → Arai.Hull N γ X (x.phi y)
+Arai.Hull.Omega : ∀ {N : ℕ} {γ : Arai.Term} {X : Set Arai.Term} {x : Arai.Term},
+  Arai.Hull N γ X x → Arai.Term.isOT N x.Omega = true → Arai.Hull N γ X x.Omega
+Arai.Hull.psi : ∀ {N : ℕ} {γ : Arai.Term} {X : Set Arai.Term} {ν : List Arai.Term} {π b : Arai.Term},
+  Arai.Hull N γ X π →
+    Arai.Hull N γ X b →
+      (∀ c ∈ Arai.Term.compsSeq ν, Arai.Hull N γ X c) →
+        b < γ → Arai.Term.isOT N (Arai.Term.psiL ν π b) = true → Arai.Hull N γ X (Arai.Term.psiL ν π b)
+class Arai.OTWellFounded (N : ℕ) : Prop
+number of parameters: 1
+fields:
+  Arai.OTWellFounded.wf : WellFoundedLT (Arai.OT N)
+constructor:
+  Arai.OTWellFounded.mk {N : ℕ} (wf : WellFoundedLT (Arai.OT N)) : Arai.OTWellFounded N
+@Arai.OT.lt_irrefl' : ∀ {N : ℕ} (x : Arai.OT N), ¬x < x
+@Arai.OT.lt_trans' : ∀ {N : ℕ} {x y z : Arai.OT N}, x < y → y < z → x < z
+@Arai.OT.lt_trichotomy' : ∀ {N : ℕ} (x y : Arai.OT N), x < y ∨ x = y ∨ y < x
+@Arai.Hull.hull_iff_Kδ : ∀ {N : ℕ} {γ α δ : Arai.Term}, Arai.Hull N γ {β | β < δ} α ↔ Arai.Term.AllLt (δ.Kδ α) γ
+inductive Arai.RSTerm : Type
+number of parameters: 0
+constructors:
+Arai.RSTerm.L : Arai.Term → Arai.RSTerm
+Arai.RSTerm.comp : Arai.Term → {n : ℕ} → Arai.Formula (n + 1) → List Arai.RSTerm → Arai.RSTerm
+inductive Arai.Sentence : Type
+number of parameters: 0
+constructors:
+Arai.Sentence.clo : {n : ℕ} → Arai.Formula n → (Fin n → Arai.RSTerm) → Arai.Term → Arai.Sentence
+Arai.Sentence.and : Arai.Sentence → Arai.Sentence → Arai.Sentence
+Arai.Sentence.or : Arai.Sentence → Arai.Sentence → Arai.Sentence
+structure Arai.Inf : Type 1
+number of parameters: 0
+fields:
+  Arai.Inf.I : Type
+  Arai.Inf.Δ : self.I → Arai.Sequent
+  Arai.Inf.Θ' : self.I → Finset Arai.Term
+  Arai.Inf.ht : self.I → Arai.Term
+constructor:
+  Arai.Inf.mk (I : Type) (Δ : I → Arai.Sequent) (Θ' : I → Finset Arai.Term) (ht : I → Arai.Term) : Arai.Inf
+inductive Arai.RuleOK : ℕ → Arai.Term → Finset Arai.Term → Arai.Term → Arai.Term → Arai.Sequent → Arai.Inf → Prop
+number of parameters: 6
+constructors:
+Arai.RuleOK.disj : ∀ {N : ℕ} {γ : Arai.Term} {Θ : Finset Arai.Term} {a b : Arai.Term} {Γ : Arai.Sequent}
+  {A : Arai.Sentence} {ι : Arai.Ix} (a₀ : Arai.Term),
+  A ∈ Γ →
+    A.char.conn = Arai.Conn.disj →
+      ι ∈ A.char.J →
+        ι.level < a →
+          Arai.RuleOK N γ Θ a b Γ { I := Unit, Δ := fun x => {A.char.inst ι}, Θ' := fun x => ∅, ht := fun x => a₀ }
+Arai.RuleOK.conj : ∀ {N : ℕ} {γ : Arai.Term} {Θ : Finset Arai.Term} {a b : Arai.Term} {Γ : Arai.Sequent}
+  {A : Arai.Sentence} (ht : ↑A.char.J → Arai.Term),
+  A ∈ Γ →
+    A.char.conn = Arai.Conn.conj →
+      Arai.RuleOK N γ Θ a b Γ { I := ↑A.char.J, Δ := fun ι => {A.char.inst ↑ι}, Θ' := fun ι => (↑ι).ords, ht := ht }
+Arai.RuleOK.cut : ∀ {N : ℕ} {γ : Arai.Term} {Θ : Finset Arai.Term} {a b : Arai.Term} {Γ : Arai.Sequent}
+  (C : Arai.Sentence) (a₀ : Arai.Term),
+  C.rank < b →
+    Arai.RuleOK N γ Θ a b Γ
+      { I := Bool, Δ := fun x => if x = true then {C} else {C.neg}, Θ' := fun x => ∅, ht := fun x => a₀ }
+Arai.RuleOK.omegaM2 : ∀ {N : ℕ} {γ : Arai.Term} {Θ : Finset Arai.Term} {a b : Arai.Term} {Γ : Arai.Sequent}
+  (C : Arai.Sentence) (aℓ : Arai.Term) (ar : Arai.Term → Arai.Term),
+  Arai.Sentence.IsPiAt 2 Arai.Term.Om C →
+    Arai.Term.Om ≤ b →
+      Arai.RuleOK N γ Θ a b Γ
+        { I := Option { α // α < Arai.Term.Om },
+          Δ := fun x =>
+            match x with
+            | none => {C}
+            | some α => {(Arai.Sentence.restrict (↑α) Arai.Term.Om C).neg},
+          Θ' := fun x =>
+            match x with
+            | none => ∅
+            | some α => {(↑α).omega},
+          ht := fun x =>
+            match x with
+            | none => aℓ
+            | some α => ar ↑α }
+Arai.RuleOK.rfl : ∀ {N : ℕ} {γ : Arai.Term} {Θ : Finset Arai.Term} {a b : Arai.Term} {Γ : Arai.Sequent} (π : Arai.Term)
+  (k : ℕ) (ξ ν : List Arai.Term) (Δ : Arai.Sequent) (aℓ a₀ : Arai.Term) (ar : Arai.Term → Arai.Term),
+  Arai.RflSide N γ Θ b π k ξ ν →
+    (∀ δ ∈ Δ, Arai.Sentence.IsSigmaAt k π δ) →
+      aℓ ≤ a₀ →
+        (∀ ρ ∈ Arai.resolvent N ν π γ Θ, ar ρ ≤ a₀) →
+          a₀ ∈ Arai.H N γ Θ →
+            a₀ < a →
+              Arai.RuleOK N γ Θ a b Γ
+                { I := ↥Δ ⊕ ↑(Arai.resolvent N ν π γ Θ),
+                  Δ := fun x =>
+                    match x with
+                    | Sum.inl δ => {(↑δ).neg}
+                    | Sum.inr ρ => Finset.image (Arai.Sentence.restrict (↑ρ) π) Δ,
+                  Θ' := fun x =>
+                    match x with
+                    | Sum.inl val => ∅
+                    | Sum.inr ρ => {↑ρ},
+                  ht := fun x =>
+                    match x with
+                    | Sum.inl val => aℓ
+                    | Sum.inr ρ => ar ↑ρ }
+inductive Arai.Deriv : ℕ → Arai.Term → Finset Arai.Term → Arai.Term → Arai.Term → Arai.Sequent → Prop
+number of parameters: 2
+constructors:
+Arai.Deriv.mk : ∀ {N : ℕ} {γ : Arai.Term} {Θ : Finset Arai.Term} {a b : Arai.Term} {Γ : Arai.Sequent} (r : Arai.Inf),
+  (∀ x ∈ insert a Γ.ords, x ∈ Arai.H N γ Θ) →
+    Arai.RuleOK N γ Θ a b Γ r →
+      (∀ (i : r.I), r.ht i < a) →
+        (∀ (i : r.I), Arai.Deriv N γ (Θ ∪ r.Θ' i) (r.ht i) b (Γ ∪ r.Δ i)) → Arai.Deriv N γ Θ a b Γ
+@Arai.Deriv.weaken : ∀ {N : ℕ} {γ γ' : Arai.Term} {Θ Θ₀ : Finset Arai.Term} {a a' b b' : Arai.Term}
+  {Γ Δ : Arai.Sequent},
+  Arai.Deriv N γ Θ a b Γ →
+    γ ≤ γ' →
+      a ≤ a' → b ≤ b' → (∀ x ∈ insert a' Δ.ords, x ∈ Arai.H N γ' (Θ ∪ Θ₀)) → Arai.Deriv N γ' (Θ ∪ Θ₀) a' b' (Γ ∪ Δ)
+@Arai.Deriv.erase : ∀ {N : ℕ} {γ : Arai.Term} {Θ₁ : Finset Arai.Term} {c a b : Arai.Term} {Γ : Arai.Sequent},
+  Arai.Deriv N γ (insert c Θ₁) a b Γ → c ∈ Arai.H N γ Θ₁ → Arai.Deriv N γ Θ₁ a b Γ
+@Arai.Deriv.taut : ∀ {N : ℕ} {γ : Arai.Term} {Γ : Arai.Sequent} {A : Arai.Sentence},
+  Arai.Deriv N γ (insert A Γ).ords (A.rank.add A.rank) Arai.Term.zero (insert A (insert A.neg Γ))
+@Arai.Deriv.inversion : ∀ {N : ℕ} {γ : Arai.Term} {Θ : Finset Arai.Term} {a b : Arai.Term} {Γ : Arai.Sequent}
+  {A : Arai.Sentence},
+  Arai.Deriv N γ Θ a b Γ →
+    A ∈ Γ →
+      A.char.conn = Arai.Conn.conj →
+        ∀ {ι : Arai.Ix}, ι ∈ A.char.J → Arai.Deriv N γ (Θ ∪ ι.ords) a b (insert (A.char.inst ι) Γ)
+@Arai.Deriv.bounded : ∀ {N : ℕ} {γ : Arai.Term} {Θ : Finset Arai.Term} {a b c l : Arai.Term} {Γ : Arai.Sequent}
+  {C : Arai.Sentence},
+  Arai.Deriv N γ Θ a c (insert C Γ) →
+    Arai.Sentence.IsSigmaAt 1 l C →
+      a ≤ b → b ∈ Arai.H N γ Θ → b < l → Arai.Deriv N γ Θ a c (insert (Arai.Sentence.restrict b l C) Γ)
+@Arai.Deriv.persist : ∀ {N : ℕ} {γ : Arai.Term} {Θ : Finset Arai.Term} {a b c l : Arai.Term} {Γ : Arai.Sequent}
+  {C : Arai.Sentence},
+  Arai.Deriv N γ Θ a c (insert (Arai.Sentence.restrict b l C) Γ) →
+    Arai.Sentence.IsSigmaAt 1 l C → b < l → l ∈ Arai.H N γ Θ → Arai.Deriv N γ Θ a c (insert C Γ)
+@Arai.Deriv.predCutElim : ∀ {N : ℕ} {γ : Arai.Term} {Θ : Finset Arai.Term} {a b c : Arai.Term} {Γ : Arai.Sequent},
+  Arai.Deriv N γ Θ b (c.add a.omega) Γ →
+    a ∈ Arai.H N γ Θ →
+      (∀ (ρ : Arai.Term), ρ.isRegular = true → c < ρ → ¬c.add a.omega < ρ) → Arai.Deriv N γ Θ (a.phi b) c Γ
+@Arai.embedding : ∀ {N n : ℕ} {Γ : Finset (Arai.Formula n)},
+  Arai.KPDeriv N Γ →
+    ∃ m k,
+      ∀ (γ : Arai.Term) (env : Fin n → Arai.RSTerm),
+        (∀ (i : Fin n), env i ∈ Arai.Tm Arai.Term.K) →
+          Arai.Deriv N γ (Finset.univ.biUnion fun i => (env i).ords)
+            (Nat.rec (Arai.Term.K.add Arai.Term.K) (fun x t => t.add Arai.Term.one) k)
+            (Nat.rec Arai.Term.K (fun x t => t.add Arai.Term.one) m) (Arai.embedSeq Γ env)
+@Arai.lemma_5_1 : ∀ {N : ℕ} [Arai.OTWellFounded N] {π γ a c κ : Arai.Term} {k : ℕ} {ξ : List Arai.Term}
+  {Θ : Finset Arai.Term} {Γ : Arai.Sequent},
+  π.isMahlo = true →
+    Arai.Lemma51Hyp N π k ξ →
+      2 ≤ k ∧ k ≤ N - 1 →
+        κ ∈ Arai.resolvent N (Arai.zeta N π k ξ γ a) π γ Θ →
+          Arai.Deriv N γ Θ a π Γ →
+            (∀ x ∈ insert γ (insert π (Arai.Term.compsSeq ξ).toFinset), x ∈ Arai.H N γ Θ) →
+              (∀ θ ∈ Θ, θ < π) →
+                (∀ A ∈ Γ, Arai.Sentence.IsPiAt (k + 1) π A) →
+                  (γ.nadd a).nadd κ < c →
+                    Arai.Deriv N c (insert κ Θ) (Arai.Term.psi0 N π ((γ.nadd a).nadd κ)) κ
+                      (Finset.image (Arai.Sentence.restrict κ π) Γ)
+@Arai.lemma_5_2 : ∀ {N : ℕ} [Arai.OTWellFounded N] {l π γ a : Arai.Term} {Θ : Finset Arai.Term} {Γ : Arai.Sequent},
+  l.isRegular = true →
+    l ≤ π →
+      (∀ (i : ℕ), 2 ≤ i → i < N → ∀ c ∈ (Arai.Term.m i π).comps, c ∈ Arai.H N γ Θ) →
+        (∀ A ∈ Γ, Arai.Sentence.IsSigmaAt 1 l A) →
+          Arai.Deriv N γ Θ a π Γ →
+            (∀ x ∈ {γ, l, π}, x ∈ Arai.H N γ Θ) →
+              (∀ (ρ : Arai.Term), l ≤ ρ → ρ ≤ π → ∀ (e θ : Arai.Term), θ ∈ Θ → θ < Arai.Term.psi0 N ρ (γ.nadd e)) →
+                Arai.Deriv N ((Arai.lemma52Arg γ π a).add Arai.Term.one) Θ (Arai.Term.psi0 N l (Arai.lemma52Arg γ π a))
+                  (Arai.Term.psi0 N l (Arai.lemma52Arg γ π a)) Γ
+@Arai.theorem_1_1 : ∀ {N : ℕ} [Arai.OTWellFounded N],
+  3 ≤ N →
+    ∀ (φ : Arai.Formula 0),
+      Arai.IsSigma 1 φ →
+        Arai.KPDeriv N {φ.relOmega} →
+          ∃ n,
+            Arai.Deriv N (Arai.Term.omegaTower n (Arai.Term.K.add Arai.Term.one)) ∅
+              (Arai.Term.psi0 N Arai.Term.Om (Arai.Term.omegaTower n (Arai.Term.K.add Arai.Term.one))) Arai.Term.zero
+              {Arai.Sentence.clo φ Fin.elim0
+                  (Arai.Term.psi0 N Arai.Term.Om (Arai.Term.omegaTower n (Arai.Term.K.add Arai.Term.one)))}
